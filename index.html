@@ -7,494 +7,405 @@
     <link rel="icon" type="image/svg+xml" href="media/logo.svg">
     <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
     <style>
+        :root {
+            --ink: #1a2a3a;
+            --accent: #00e5ff;
+            --accent-dim: #00b8d9;
+            --bg: #f7f9fb;
+            --card: #ffffff;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 14px;
+            --shadow: 0 20px 40px -8px rgba(26, 42, 58, 0.10);
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
             line-height: 1.6;
-            color: #333;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-            background: #fdfdfd;
+            -webkit-font-smoothing: antialiased;
         }
+
+        a { color: inherit; text-decoration: none; }
+
+        /* ---------- Header ---------- */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #eaeaea;
-            padding-bottom: 20px;
-            margin-bottom: 40px;
-        }
-        header h1 {
-            margin: 0;
-            font-size: 1.8rem;
-        }
-        header span {
-            color: #666;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        nav a {
-            margin-left: 20px;
-            text-decoration: none;
-            color: #0066cc;
-            font-weight: 500;
-        }
-        article {
-            background: #fff;
-            border: 1px solid #eaeaea;
-            border-radius: 8px;
-            padding: 25px;
-            margin-bottom: 30px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-        }
-        .article-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 15px;
-        }
-        .article-header h2 {
-            margin: 0;
-            font-size: 1.4rem;
-        }
-        .article-header span {
-            color: #888;
-            font-size: 0.85rem;
-        }
-        .tags {
-            margin-top: 15px;
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .tags span {
-            background: #f1f3f5;
-            color: #495057;
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-        img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 4px;
-            margin: 10px 0;
-            cursor: pointer;
-            transition: opacity 0.2s ease;
-        }
-        img:hover {
-            opacity: 0.9;
-        }
-        .project-images {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin: 15px 0 10px 0;
-        }
-        footer {
-            text-align: center;
-            border-top: 1px solid #eaeaea;
-            padding-top: 20px;
-            margin-top: 50px;
-            color: #666;
-            font-size: 0.85rem;
+            padding: 32px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
-        /* Modern Lightbox Overlay Styles */
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .brand span {
+            color: var(--muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        .brand h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        nav {
+            display: none;
+        }
+
+        /* ---------- Hero / intro ---------- */
+        .intro {
+            max-width: 1200px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .intro p {
+            font-size: 1.05rem;
+            color: var(--muted);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* ---------- Grid ---------- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+            padding: 0 24px 64px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ---------- Card ---------- */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 4px 12px -4px rgba(26, 42, 58, 0.06);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+            border-color: rgba(0, 229, 255, 0.25);
+        }
+
+        .card.is-expanded {
+            z-index: 10;
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+            border-color: var(--accent-dim);
+        }
+
+        /* Image front and center */
+        .card-media {
+            position: relative;
+            width: 100%;
+            height: 210px;
+            overflow: hidden;
+            background: var(--border);
+        }
+
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-media img {
+            transform: scale(1.05);
+        }
+
+        .card-media .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(26, 42, 58, 0.85);
+            color: #fff;
+            font-size: 0.72rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            backdrop-filter: blur(6px);
+        }
+
+        /* Content */
+        .card-body {
+            padding: 20px 20px 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .card-title a {
+            color: var(--ink);
+            transition: color 0.2s ease;
+        }
+
+        .card-title a:hover {
+            color: var(--accent-dim);
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .card-date {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .card-tags span {
+            font-size: 0.68rem;
+            background: #eef2f5;
+            color: var(--muted);
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        /* Expandable details */
+        .card-details {
+            padding: 0 20px 20px;
+            border-top: 1px solid var(--border);
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .card.is-expanded .card-details {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-details p {
+            font-size: 0.92rem;
+            color: #475569;
+            margin-bottom: 12px;
+        }
+
+        .card-details ul {
+            list-style: disc inside;
+            padding-left: 0;
+            margin-bottom: 12px;
+        }
+
+        .card-details li {
+            color: #475569;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .view-project {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent-dim);
+            margin-top: 8px;
+            transition: var(--transition);
+        }
+
+        .view-project:hover {
+            color: var(--accent);
+        }
+
+        .view-project svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .chevron {
+            margin-left: auto;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            transition: var(--transition);
+        }
+
+        .chevron svg {
+            width: 12px;
+            height: 12px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .card.is-expanded .chevron {
+            transform: rotate(180deg);
+            color: var(--accent-dim);
+        }
+
+        /* Multi-image strip */
+        .image-strip {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 8px 0 4px;
+            scrollbar-width: none;
+        }
+
+        .image-strip::-webkit-scrollbar { display: none; }
+
+        .image-strip img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: border-color 0.2s ease;
+        }
+
+        .image-strip img:hover {
+            border-color: var(--accent-dim);
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ---------- Lightbox ---------- */
         #lightbox {
             display: none;
             position: fixed;
             z-index: 1000;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(5px);
+            inset: 0;
+            background: rgba(15, 23, 31, 0.92);
+            backdrop-filter: blur(8px);
             justify-content: center;
             align-items: center;
-            padding: 20px;
-            box-sizing: border-box;
+            padding: 24px;
         }
-        #lightbox.active {
-            display: flex;
-        }
+
+        #lightbox.active { display: flex; }
+
         #lightbox img {
-            max-width: 90%;
-            max-height: 90vh;
-            border-radius: 6px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
-            margin: 0;
-            cursor: default;
+            max-width: 92%;
+            max-height: 85vh;
+            border-radius: 10px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+            cursor: zoom-out;
         }
+
         #lightbox-close {
             position: absolute;
-            top: 25px;
-            right: 35px;
+            top: 28px;
+            right: 32px;
             color: #fff;
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             font-weight: 300;
             cursor: pointer;
             background: none;
             border: none;
             outline: none;
             line-height: 1;
-            padding: 5px;
+            padding: 4px;
         }
-        #lightbox-close:hover {
-            color: #ccc;
+
+        /* ---------- Responsive ---------- */
+        @media (min-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            }
+            header { padding: 40px 32px; }
+        }
+
+        @media (max-width: 767px) {
+            header { padding: 24px 16px; flex-direction: column; gap: 16px; align-items: flex-start; }
+            .brand h1 { font-size: 1.5rem; }
+            .intro { margin-bottom: 36px; }
+            .card-media { height: 170px; }
         }
     </style>
 </head>
 <body>
 
-    <div>
-        <header>
-            <div>
-                <span>Darren Luckett</span>
-                <h1>Portfolio</h1>
-            </div>
-            <nav>
-            </nav>
-        </header>
+    <header>
+        <div class="brand">
+            <span>Darren Luckett</span>
+            <h1>Portfolio</h1>
+        </div>
+        <nav></nav>
+    </header>
 
-        <main id="projects">
-
-            <!-- ai.productions -->
-            <article>
-                <div class="article-header">
-                    <h2><a href="2022/01/17/ai-productions/index.html" style="text-decoration:none; color:inherit;">ai.productions</a></h2>
-                    <span>17/01/2022</span>
-                </div>
-                <div>
-                    <p>This project grew from work on tennis.</p>
-                    <p>Using a collection of AI models, I produced an AI that could predict whether a serve in professional tennis was an ace or not.</p>
-                    <figure>
-                        <img alt="ai.productions" src="media/wp-content/uploads/2024/08/aipro.jpg" width="200" height="200" class="lightbox-trigger">
-                    </figure>
-                </div>
-                <div class="tags">
-                    <span>AI</span>
-                    <span>Dall-E</span>
-                    <span>Inbetweening</span>
-                    <span>Pose Detection</span>
-                </div>
-            </article>
-
-            <!-- Chu Media UK -->
-            <article>
-                <div class="article-header">
-                    <h2><a href="2019/10/14/chu-media-uk/index.html" style="text-decoration:none; color:inherit;">Chu Media UK</a></h2>
-                    <span>14/10/2019</span>
-                </div>
-                <div>
-                    <figure>
-                        <img alt="Chu Media UK Scrot" src="media/wp-content/uploads/2019/10/2019-10-14-213143_1920x1080_scrot-e1571085212330.png" class="lightbox-trigger">
-                    </figure>
-                </div>
-                <div class="tags">
-                    <span>Web</span>
-                    <span>PWA</span>
-                </div>
-            </article>
-
-            <!-- MoneyHabit -->
-            <article>
-                <div class="article-header">
-                    <h2><a href="2017/04/05/moneyhabit/index.html" style="text-decoration:none; color:inherit;">MoneyHabit</a></h2>
-                    <span>05/04/2017</span>
-                </div>
-                <div>
-                    <p>Google Calendar plugin that adds to the default set of habits available.</p>
-                    <figure>
-                        <img alt="MoneyHabit" src="media/wp-content/uploads/2017/04/moneyhabit.png" width="991" height="583" class="lightbox-trigger">
-                    </figure>
-                </div>
-                <div class="tags">
-                    <span>AI</span>
-                    <span>Web</span>
-                    <span>Google Calendar</span>
-                    <span>TensorFlow</span>
-                </div>
-            </article>
-
-            <!-- EastbourneTennis.com -->
-            <article>
-                <div class="article-header">
-                    <h2><a href="2016/10/26/eastbournetennis-com/index.html" style="text-decoration:none; color:inherit;">EastbourneTennis.com</a></h2>
-                    <span>26/10/2016</span>
-                </div>
-                <div>
-                    <p>Number 1 for the past 10 years covering the Aegon International tennis tournament.</p>
-                    <div class="project-images">
-                        <figure><img alt="Category View" src="media/wp-content/uploads/2016/06/category6410.png?w=768" width="225" class="lightbox-trigger"></figure>
-                        <figure><img alt="Players View" src="media/wp-content/uploads/2016/06/players6410.png?w=768" width="225" class="lightbox-trigger"></figure>
-                        <figure><img alt="Player Detail View" src="media/wp-content/uploads/2016/06/players-detail6410.png?w=768" width="225" class="lightbox-trigger"></figure>
-                    </div>
-                </div>
-                <div class="tags">
-                    <span>Web</span>
-                    <span>Google AdSense</span>
-                    <span>Structured Data</span>
-                    <span>Twitter</span>
-                    <span>WordPress</span>
-                </div>
-            </article>
-
-            <!-- Love Matters -->
-            <article>
-                <div class="article-header">
-                    <h2><a href="2016/02/09/love-matters/index.html" style="text-decoration:none; color:inherit;">Love Matters</a></h2>
-                    <span>09/02/2016</span>
-                </div>
-                <div>
-                    <div class="project-images">
-                        <figure><img alt="Love Matters 1" src="media/wp-content/uploads/2016/02/img_20160131_104059.jpg" width="250" class="lightbox-trigger"></figure>
-                        <figure><img alt="Love Matters 2" src="media/wp-content/uploads/2016/02/img_20160209_042116.jpg" width="250" class="lightbox-trigger"></figure>
-                        <figure><img alt="Love Matters 3" src="media/wp-content/uploads/2016/02/img_20160209_042158.jpg" width="250" class="lightbox-trigger"></figure>
-                    </div>
-                </div>
-                <div class="tags">
-                    <span>Mobile</span>
-                    <span>Bootstrap</span>
-                    <span>WordPress</span>
-                </div>
-            </article>
-
-            <!-- Imerys-TC Japon -->
-            <article>
-                <div class="article-header">
-                    <h2><a href="2010/10/01/imerys-tc-japon/index.html" style="text-decoration:none; color:inherit;">Imerys-TC Japon</a></h2>
-                    <span>01/10/2010</span>
-                </div>
-                <div>
-                    <p><strong>Web Designer</strong><br>Design and branding work for bi-lingual websites and A1 product posters.</p>
-                    <figure>
-                        <img alt="imerys_new2" src="media/wp-content/uploads/2010/10/imerys_new21c6eb.jpg?w=300" width="300" class="lightbox-trigger">
-                    </figure>
-                </div>
-                <div class="tags">
-                    <span>Mobile</span>
-                    <span>Web</span>
-                    <span>Adobe Photoshop</span>
-                    <span>CSS3</span>
-                    <span>HTML5</span>
-                </div>
-            </article>
-
-            <!-- The Japan Times -->
-            <article>
-                <div class="article-header">
-                    <h2><a href="2010/04/18/the-japan-times/index.html" style="text-decoration:none; color:inherit;">The Japan Times</a></h2>
-                    <span>18/04/2010</span>
-                </div>
-                <div>
-                    <p><strong>News Editor, Tokyo, Japan</strong><br>Foreign Desk of English-language paper, where I edited world, business and Asia-Pacific stories.</p>
-                    <figure>
-                        <img alt="JapanTimes" src="media/wp-content/uploads/2010/04/japantimes7658.gif?w=150" width="150" class="lightbox-trigger">
-                    </figure>
-                    
-                    <div class="project-images" style="margin-top: 15px;">
-                        <figure><img alt="JT Front" src="media/wp-content/uploads/2010/04/jt_fronta1ad.jpg?w=232" width="200" class="lightbox-trigger"></figure>
-                        <figure><img alt="JT Article" src="media/wp-content/uploads/2010/04/0901p02-e1440034809867bf83.jpg?w=500" width="250" class="lightbox-trigger"></figure>
-                    </div>
-
-                    <hr style="border:0; border-top:1px solid #eee; margin: 15px 0;">
-
-                    <div>
-                        <p><strong>HTML Stylebook</strong><br>Exported from legacy database to HTML. Added links and cross-referencing.<br>Also worked with the Chief Editor to write proposals for updating the styleguide for move to Adobe InDesign.</p>
-                        <figure>
-                            <img alt="JTIstyle" src="media/wp-content/uploads/2010/04/jtistyle7658.jpg?w=150" width="150" class="lightbox-trigger">
-                        </figure>
-                    </div>
-
-                    <hr style="border:0; border-top:1px solid #eee; margin: 15px 0;">
-
-                    <div>
-                        <p><strong>Japan Times Intranet (JTI):</strong> Customised Bugzilla open-source tracking system for use within the Japan Times. The system included escalation, tracking and accountability.</p>
-                        <figure>
-                            <img alt="JTI" src="media/wp-content/uploads/2010/04/jti7658.png?w=150" width="150" class="lightbox-trigger">
-                        </figure>
-                    </div>
-                </div>
-                <div class="tags">
-                    <span>Print</span>
-                    <span>Adode InDesign</span>
-                    <span>Bugzilla</span>
-                    <span>Dreamweaver</span>
-                </div>
-            </article>
-
-            <!-- Contract Developer -->
-            <article>
-                <div class="article-header">
-                    <h2><a href="2008/09/28/mucky-detail/index.html" style="text-decoration:none; color:inherit;">Contract Developer</a></h2>
-                    <span>28/09/2008</span>
-                </div>
-                <div>
-                    <p><strong>Cayman Net News</strong><br>iPhone 3/4 HTML5 mobile site built for leading news providers in the Cayman Islands. jQuery Mobile with transitions that copied a native Apple app.</p>
-                    <figure>
-                        <img alt="Cayman-iPhone" src="media/wp-content/uploads/2008/09/cayman-iphone1e62.jpg?w=111" width="111" class="lightbox-trigger">
-                    </figure>
-
-                    <hr style="border:0; border-top:1px solid #eee; margin: 15px 0;">
-
-                    <p><strong>Mucky Detail</strong><br>Japanese website for car-detailing service based in Fukuoka, Japan. Built using a mixture of CSS div’s and HTML tables to maintain compatibly with the browsers of the time. Gallery, prices, services and contact screens.</p>
-                    <figure>
-                        <img alt="Mucky_Detail" src="media/wp-content/uploads/2013/09/mucky_detail.jpg" width="238" class="lightbox-trigger">
-                    </figure>
-                </div>
-                <div class="tags">
-                    <span>Desktop</span>
-                    <span>Mobile</span>
-                    <span>Dreamweaver</span>
-                    <span>jQuery Mobile</span>
-                </div>
-            </article>
-
-            <!-- Kyushu Tsuyaku Guide -->
-            <article>
-                <div class="article-header">
-                    <h2><a href="2005/02/12/kyushu-tsuyaku-guide/index.html" style="text-decoration:none; color:inherit;">Kyushu Tsuyaku Guide</a></h2>
-                    <span>12/02/2005</span>
-                </div>
-                <div>
-                    <p><strong>Editor &amp; Web Designer, Fukuoka, Japan</strong><br>Editing press releases, magazine and newspaper articles for Louis Vuitton, Parfums Givenchy, Japan Steel, RockStar Games and Fuji Sankei Newspaper. Also designed the company web and DoCoMo i-mode sites in English and Japanese.</p>
-                    <figure>
-                        <img alt="Kyushu Guide Scrot" src="media/wp-content/uploads/2005/02/2015-12-02-194613_1024x768_scrot-e14913993381808698.png?w=880" class="lightbox-trigger">
-                    </figure>
-                </div>
-                <div class="tags">
-                    <span>Mobile</span>
-                    <span>Print</span>
-                    <span>Web</span>
-                    <span>DoCoMo</span>
-                </div>
-            </article>
-
-            <!-- WURFL -->
-            <article>
-                <div class="article-header">
-                    <h2><a href="2003/02/12/wurfl/index.html" style="text-decoration:none; color:inherit;">WURFL</a></h2>
-                    <span>12/02/2003</span>
-                </div>
-                <div>
-                    <p>Developed official test suite using JSP Wall and WURFL. Built to improve the accuracy of the data contained within the expanding WURFL XML file.</p>
-                    <a href="http://wurfl.sourceforge.net/" target="_blank" rel="noopener">http://wurfl.sourceforge.net</a>
-                    <div class="project-images" style="margin-top: 15px;">
-                        <figure><img alt="wurfl" src="media/wp-content/uploads/2003/02/wurfla861.jpg?w=302" width="150" class="lightbox-trigger"></figure>
-                        <figure><img alt="wurfl2" src="media/wp-content/uploads/2003/02/wurfl21a861.jpg?w=302" width="150" class="lightbox-trigger"></figure>
-                        <figure><img alt="wurfl3" src="media/wp-content/uploads/2003/02/wurfl3a861.jpg?w=302" width="150" class="lightbox-trigger"></figure>
-                    </div>
-                </div>
-                <div class="tags">
-                    <span>Mobile</span>
-                    <span>DoCoMo</span>
-                    <span>JSP</span>
-                    <span>Nokia SDK</span>
-                    <span>Openwave</span>
-                    <span>Tomcat</span>
-                    <span>WML</span>
-                </div>
-            </article>
-
-            <!-- The Independent -->
-            <article>
-                <div class="article-header">
-                    <h2><a href="2002/11/12/the-independent/index.html" style="text-decoration:none; color:inherit;">The Independent</a></h2>
-                    <span>12/11/2002</span>
-                </div>
-                <div>
-                    <p><strong>News Editor</strong>, Canary Wharf, London<br>Editing of articles and page redesign from broadsheet and tabloid editions. Rewrote articles, wrote headlines, leaders, captions.</p>
-                    <figure>
-                        <img alt="Indie-front-t" src="media/wp-content/uploads/2002/11/indie-front-t1e62.jpg?w=111" width="111" height="150" class="lightbox-trigger">
-                    </figure>
-                </div>
-                <div class="tags">
-                    <span>Print</span>
-                    <span>Adobe Photoshop</span>
-                    <span>QuarkXpress</span>
-                </div>
-            </article>
-
-            <!-- Vodafone Global -->
-            <article>
-                <div class="article-header">
-                    <h2><a href="2000/09/01/vodafone-global/index.html" style="text-decoration:none; color:inherit;">Vodafone Global</a></h2>
-                    <span>01/09/2000</span>
-                </div>
-                <div>
-                    <p><strong>Head of Mobile</strong>, The Strand, London<br>Designed first and second-generation WAP/xHTML sites working with OmniTel (Italy), D2 (Germany), J-Phone (Japan) and SFR (France) to launch six sites. The site won multiple awards for design and was quoted as a reference for usability. Worked with the Bracknell Head Office to introduce the first location based services in Europe called Find &amp; Seek.</p>
-                    <figure>
-                        <img alt="Vodafone_logo" src="media/wp-content/uploads/2000/09/vodafone_logo7658.png?w=150" width="150" height="108" class="lightbox-trigger">
-                    </figure>
-                    <div class="project-images" style="margin-top: 15px;">
-                        <figure><img alt="Vizzavi 1" src="media/wp-content/uploads/2000/09/vizzavi13085.jpg?w=322" width="322" class="lightbox-trigger"></figure>
-                        <figure><img alt="Vizzavi 2" src="media/wp-content/uploads/2000/09/vizzavi23085.jpg?w=322" width="322" class="lightbox-trigger"></figure>
-                        <figure><img alt="Vodafone live!" src="media/wp-content/uploads/2000/09/vodafone-live9925.jpg?w=576" width="576" class="lightbox-trigger"></figure>
-                    </div>
-                </div>
-                <div class="tags">
-                    <span>Mobile</span>
-                </div>
-            </article>
-
-            <!-- AOL Europe -->
-            <article>
-                <div class="article-header">
-                    <h2><a href="1999/10/12/aol-europe/index.html" style="text-decoration:none; color:inherit;">AOL Europe</a></h2>
-                    <span>12/10/1999</span>
-                </div>
-                <div>
-                    <p><strong>Head of Design</strong>, Kensington, London, England<br>Designed and developed AOL Mobile, their first mobile site. Redesigned CompuServe.co.uk.</p>
-                    <figure>
-                        <img alt="AOL Mobile Twitter" src="media/wp-content/uploads/1999/10/aol_mobile_twitter.jpg" width="256" height="256" class="lightbox-trigger">
-                    </figure>
-                    <div class="project-images" style="margin-top: 15px;">
-                        <figure><img alt="AOL" src="media/wp-content/uploads/1999/10/aol.jpg" width="293" class="lightbox-trigger"></figure>
-                        <figure><img alt="AOL 2" src="media/wp-content/uploads/1999/10/aol16cc5.jpg?w=400" width="400" class="lightbox-trigger"></figure>
-                    </div>
-                </div>
-                <div class="tags">
-                    <span>Mobile</span>
-                    <span>Web</span>
-                    <span>Dreamweaver</span>
-                    <span>Nokia SDK</span>
-                    <span>Openwave</span>
-                    <span>WML</span>
-                </div>
-            </article>
-
-            <!-- NetDirect Internet -->
-            <article>
-                <div class="article-header">
-                    <h2><a href="1997/04/12/netdirect-internet/index.html" style="text-decoration:none; color:inherit;">NetDirect Internet</a></h2>
-                    <span>12/04/1997</span>
-                </div>
-                <div>
-                    <p><strong>Webmaster</strong>, Greenwich, London<br>Designed and maintained company websites for a first-generation ISP. Websites for property developers, and corporate graphic design.</p>
-                    <figure>
-                        <img alt="nd" src="media/wp-content/uploads/1997/04/nd.jpg" width="160" height="120" class="lightbox-trigger">
-                    </figure>
-                    <div class="project-images" style="margin-top: 15px;">
-                        <figure><img alt="Frolic Design" src="media/wp-content/uploads/1997/04/frolicdesign07eb.jpg?w=395" width="395" class="lightbox-trigger"></figure>
-                    </div>
-                </div>
-                <div class="tags">
-                    <span>Web</span>
-                    <span>HTML</span>
-                </div>
-            </article>
-
-        </main>
-
-        <footer>
-            <p>© 2027 Darren Luckett. All rights reserved.</p>
-        </footer>
-
+    <div class="intro">
+        <p>A curated overview of past work — click a card to expand details, or the title to open the full project page.</p>
     </div>
+
+    <main class="portfolio-grid" id="portfolio-grid">
+        <!-- Cards are injected by script below -->
+    </main>
+
+    <footer>
+        <p>© 2027 Darren Luckett. All rights reserved.</p>
+    </footer>
 
     <!-- Lightbox Overlay Container -->
     <div id="lightbox">
@@ -502,38 +413,302 @@
         <img id="lightbox-img" src="" alt="Enlarged view">
     </div>
 
-    <!-- Lightbox JavaScript Script -->
     <script>
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const lightboxClose = document.getElementById('lightbox-close');
-        const triggers = document.querySelectorAll('.lightbox-trigger');
+        // All project data
+        const projects = [
+            {
+                id: 'ai-productions',
+                title: 'ai.productions',
+                date: '17/01/2022',
+                link: '2022/01/17/ai-productions/index.html',
+                mainImage: 'media/wp-content/uploads/2024/08/aipro.jpg',
+                mainImageAlt: 'ai.productions',
+                images: [],
+                description: 'This project grew from work on tennis. Using a collection of AI models, I produced an AI that could predict whether a serve in professional tennis was an ace or not.',
+                tags: ['AI', 'Dall-E', 'Inbetweening', 'Pose Detection']
+            },
+            {
+                id: 'chu-media-uk',
+                title: 'Chu Media UK',
+                date: '14/10/2019',
+                link: '2019/10/14/chu-media-uk/index.html',
+                mainImage: 'media/wp-content/uploads/2019/10/2019-10-14-213143_1920x1080_scrot-e1571085212330.png',
+                mainImageAlt: 'Chu Media UK Scrot',
+                images: [],
+                description: '',
+                tags: ['Web', 'PWA']
+            },
+            {
+                id: 'moneyhabit',
+                title: 'MoneyHabit',
+                date: '05/04/2017',
+                link: '2017/04/05/moneyhabit/index.html',
+                mainImage: 'media/wp-content/uploads/2017/04/moneyhabit.png',
+                mainImageAlt: 'MoneyHabit',
+                images: [],
+                description: 'Google Calendar plugin that adds to the default set of habits available.',
+                tags: ['AI', 'Web', 'Google Calendar', 'TensorFlow']
+            },
+            {
+                id: 'eastbournetennis-com',
+                title: 'EastbourneTennis.com',
+                date: '26/10/2016',
+                link: '2016/10/26/eastbournetennis-com/index.html',
+                mainImage: 'media/wp-content/uploads/2016/06/category6410.png',
+                mainImageAlt: 'Category View',
+                images: [
+                    'media/wp-content/uploads/2016/06/category6410.png',
+                    'media/wp-content/uploads/2016/06/players6410.png',
+                    'media/wp-content/uploads/2016/06/players-detail6410.png'
+                ],
+                description: 'Number 1 for the past 10 years covering the Aegon International tennis tournament.',
+                tags: ['Web', 'Google AdSense', 'Structured Data', 'Twitter', 'WordPress']
+            },
+            {
+                id: 'love-matters',
+                title: 'Love Matters',
+                date: '09/02/2016',
+                link: '2016/02/09/love-matters/index.html',
+                mainImage: 'media/wp-content/uploads/2016/02/img_20160131_104059.jpg',
+                mainImageAlt: 'Love Matters 1',
+                images: [
+                    'media/wp-content/uploads/2016/02/img_20160131_104059.jpg',
+                    'media/wp-content/uploads/2016/02/img_20160209_042116.jpg',
+                    'media/wp-content/uploads/2016/02/img_20160209_042158.jpg'
+                ],
+                description: '',
+                tags: ['Mobile', 'Bootstrap', 'WordPress']
+            },
+            {
+                id: 'imerys-tc-japon',
+                title: 'Imerys-TC Japon',
+                date: '01/10/2010',
+                link: '2010/10/01/imerys-tc-japon/index.html',
+                mainImage: 'media/wp-content/uploads/2010/10/imerys_new21c6eb.jpg',
+                mainImageAlt: 'Imerys-TC Japon',
+                images: [],
+                description: 'Web Designer — Design and branding work for bi-lingual websites and A1 product posters.',
+                tags: ['Mobile', 'Web', 'Adobe Photoshop', 'CSS3', 'HTML5']
+            },
+            {
+                id: 'the-japan-times',
+                title: 'The Japan Times',
+                date: '18/04/2010',
+                link: '2010/04/18/the-japan-times/index.html',
+                mainImage: 'media/wp-content/uploads/2010/04/japantimes7658.gif',
+                mainImageAlt: 'Japan Times',
+                images: [
+                    'media/wp-content/uploads/2010/04/jt_fronta1ad.jpg',
+                    'media/wp-content/uploads/2010/04/0901p02-e1440034809867bf83.jpg',
+                    'media/wp-content/uploads/2010/04/jtistyle7658.jpg',
+                    'media/wp-content/uploads/2010/04/jti7658.png'
+                ],
+                description: [
+                    'News Editor, Tokyo, Japan — Foreign Desk of English-language paper, where I edited world, business and Asia-Pacific stories.',
+                    'HTML Stylebook — Exported from legacy database to HTML. Added links and cross-referencing.',
+                    'Japan Times Intranet (JTI) — Customised Bugzilla open-source tracking system with escalation, tracking and accountability.'
+                ],
+                tags: ['Print', 'Adobe InDesign', 'Bugzilla', 'Dreamweaver']
+            },
+            {
+                id: 'contract-developer',
+                title: 'Contract Developer',
+                date: '28/09/2008',
+                link: '2008/09/28/mucky-detail/index.html',
+                mainImage: 'media/wp-content/uploads/2008/09/cayman-iphone1e62.jpg',
+                mainImageAlt: 'Cayman iPhone',
+                images: [
+                    'media/wp-content/uploads/2008/09/cayman-iphone1e62.jpg',
+                    'media/wp-content/uploads/2013/09/mucky_detail.jpg'
+                ],
+                description: [
+                    'Cayman Net News — iPhone 3/4 HTML5 mobile site built for leading news providers in the Cayman Islands. jQuery Mobile with transitions that copied a native Apple app.',
+                    'Mucky Detail — Japanese website for a car-detailing service based in Fukuoka, Japan. Built using CSS divs and HTML tables for browser compatibility of the time.'
+                ],
+                tags: ['Desktop', 'Mobile', 'Dreamweaver', 'jQuery Mobile']
+            },
+            {
+                id: 'kyushu-tsuyaku-guide',
+                title: 'Kyushu Tsuyaku Guide',
+                date: '12/02/2005',
+                link: '2005/02/12/kyushu-tsuyaku-guide/index.html',
+                mainImage: 'media/wp-content/uploads/2005/02/2015-12-02-194613_1024x768_scrot-e14913993381808698.png',
+                mainImageAlt: 'Kyushu Guide Scrot',
+                images: [],
+                description: 'Editor & Web Designer, Fukuoka, Japan — Editing press releases, magazine and newspaper articles for Louis Vuitton, Parfums Givenchy, Japan Steel, RockStar Games and Fuji Sankei Newspaper. Also designed the company web and DoCoMo i-mode sites in English and Japanese.',
+                tags: ['Mobile', 'Print', 'Web', 'DoCoMo']
+            },
+            {
+                id: 'wurfl',
+                title: 'WURFL',
+                date: '12/02/2003',
+                link: '2003/02/12/wurfl/index.html',
+                mainImage: 'media/wp-content/uploads/2003/02/wurfla861.jpg',
+                mainImageAlt: 'WURFL',
+                images: [
+                    'media/wp-content/uploads/2003/02/wurfla861.jpg',
+                    'media/wp-content/uploads/2003/02/wurfl21a861.jpg',
+                    'media/wp-content/uploads/2003/02/wurfl3a861.jpg'
+                ],
+                description: 'Developed official test suite using JSP Wall and WURFL. Built to improve the accuracy of the data contained within the expanding WURFL XML file.',
+                tags: ['Mobile', 'DoCoMo', 'JSP', 'Nokia SDK', 'Openwave', 'Tomcat', 'WML']
+            },
+            {
+                id: 'the-independent',
+                title: 'The Independent',
+                date: '12/11/2002',
+                link: '2002/11/12/the-independent/index.html',
+                mainImage: 'media/wp-content/uploads/2002/11/indie-front-t1e62.jpg',
+                mainImageAlt: 'Indie-front-t',
+                images: [],
+                description: 'News Editor, Canary Wharf, London — Editing of articles and page redesign from broadsheet and tabloid editions. Rewrote articles, wrote headlines, leaders, captions.',
+                tags: ['Print', 'Adobe Photoshop', 'QuarkXpress']
+            },
+            {
+                id: 'vodafone-global',
+                title: 'Vodafone Global',
+                date: '01/09/2000',
+                link: '2000/09/01/vodafone-global/index.html',
+                mainImage: 'media/wp-content/uploads/2000/09/vodafone_logo7658.png',
+                mainImageAlt: 'Vodafone logo',
+                images: [
+                    'media/wp-content/uploads/2000/09/vodafone_logo7658.png',
+                    'media/wp-content/uploads/2000/09/vizzavi13085.jpg',
+                    'media/wp-content/uploads/2000/09/vizzavi23085.jpg',
+                    'media/wp-content/uploads/2000/09/vodafone-live9925.jpg'
+                ],
+                description: [
+                    'Head of Mobile, The Strand, London — Designed first and second-generation WAP/xHTML sites working with OmniTel (Italy), D2 (Germany), J-Phone (Japan) and SFR (France) to launch six sites.',
+                    'The site won multiple awards for design and was quoted as a reference for usability.',
+                    'Worked with the Bracknell Head Office to introduce the first location based services in Europe called Find & Seek.'
+                ],
+                tags: ['Mobile']
+            },
+            {
+                id: 'aol-europe',
+                title: 'AOL Europe',
+                date: '12/10/1999',
+                link: '1999/10/12/aol-europe/index.html',
+                mainImage: 'media/wp-content/uploads/1999/10/aol_mobile_twitter.jpg',
+                mainImageAlt: 'AOL Mobile Twitter',
+                images: [
+                    'media/wp-content/uploads/1999/10/aol_mobile_twitter.jpg',
+                    'media/wp-content/uploads/1999/10/aol.jpg',
+                    'media/wp-content/uploads/1999/10/aol16cc5.jpg'
+                ],
+                description: 'Head of Design, Kensington, London, England — Designed and developed AOL Mobile, their first mobile site. Redesigned CompuServe.co.uk.',
+                tags: ['Mobile', 'Web', 'Dreamweaver', 'Nokia SDK', 'Openwave', 'WML']
+            },
+            {
+                id: 'netdirect-internet',
+                title: 'NetDirect Internet',
+                date: '12/04/1997',
+                link: '1997/04/12/netdirect-internet/index.html',
+                mainImage: 'media/wp-content/uploads/1997/04/nd.jpg',
+                mainImageAlt: 'nd',
+                images: [
+                    'media/wp-content/uploads/1997/04/nd.jpg',
+                    'media/wp-content/uploads/1997/04/frolicdesign07eb.jpg'
+                ],
+                description: 'Webmaster, Greenwich, London — Designed and maintained company websites for a first-generation ISP. Websites for property developers, and corporate graphic design.',
+                tags: ['Web', 'HTML']
+            }
+        ];
 
-        triggers.forEach(img => {
-            img.addEventListener('click', () => {
-                lightboxImg.src = img.src;
-                lightbox.classList.add('active');
-            });
-        });
+        const grid = document.getElementById('portfolio-grid');
 
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-            lightboxImg.src = '';
+        function buildCards() {
+            grid.innerHTML = projects.map(p => {
+                const thumb = p.images.length ? p.images[0] : p.mainImage;
+                const imagesHtml = p.images.length
+                    ? `<div class="image-strip">${p.images.map(img => `<img src="${img}" alt="${p.title}" class="lightbox-trigger">`).join('')}</div>`
+                    : '';
+                const descList = Array.isArray(p.description)
+                    ? p.description.map(d => `<li>${d}</li>`).join('')
+                    : (p.description ? `<p>${p.description}</p>` : '');
+                const tagsHtml = p.tags.map(t => `<span>${t}</span>`).join('');
+
+                return `
+                <article class="card" data-id="${p.id}">
+                    <div class="card-media">
+                        <img src="${thumb}" alt="${p.mainImageAlt}" class="lightbox-trigger">
+                        <span class="badge">${p.date}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <h2 class="card-title"><a href="${p.link}">${p.title}</a></h2>
+                            <div class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+                        </div>
+                        <div class="card-tags">${tagsHtml}</div>
+                    </div>
+                    <div class="card-details">
+                        ${descList}
+                        ${imagesHtml}
+                        <a href="${p.link}" class="view-project">View project <svg viewBox="0 0 24 24"><polyline points="5 9 12 16 19 9"/></svg></a>
+                    </div>
+                </article>
+                `;
+            }).join('');
         }
 
-        lightboxClose.addEventListener('click', closeLightbox);
+        buildCards();
 
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) {
-                closeLightbox();
+        // Card click: expand/collapse (but don't trigger on title link or tag clicks)
+        grid.addEventListener('click', (e) => {
+            const card = e.target.closest('.card');
+            if (!card) return;
+
+            // If clicking the title link or "View project" link, navigate normally
+            if (e.target.closest('a')) return;
+
+            const expanded = card.classList.toggle('is-expanded');
+
+            // Close other cards when one opens
+            document.querySelectorAll('.card').forEach(c => {
+                if (c !== card) c.classList.remove('is-expanded');
+            });
+
+            if (expanded) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         });
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-                closeLightbox();
+        // Lightbox
+        function bindLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxClose = document.getElementById('lightbox-close');
+            const triggers = document.querySelectorAll('.lightbox-trigger');
+
+            triggers.forEach(img => {
+                img.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    lightboxImg.src = img.src;
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                lightboxImg.src = '';
+                document.body.style.overflow = '';
             }
-        });
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+            });
+        }
+
+        bindLightbox();
+
+        // Re-bind lightbox when images change (expand/collapse)
+        const observer = new MutationObserver(() => bindLightbox());
+        observer.observe(grid, { childList: true, subtree: true });
     </script>
 
 </body>
