@@ -208,6 +208,17 @@
             font-weight: 600;
         }
 
+        .card-excerpt {
+            font-size: 0.86rem;
+            color: #475569;
+            margin: 10px 0 10px;
+            line-height: 1.5;
+        }
+
+        .card.is-expanded .card-excerpt {
+            display: none;
+        }
+
         /* Expandable details */
         .card-details {
             padding: 0 20px 20px;
@@ -622,6 +633,9 @@
                 const descList = Array.isArray(p.description)
                     ? p.description.map(d => `<li>${d}</li>`).join('')
                     : (p.description ? `<p>${p.description}</p>` : '');
+                const excerpt = Array.isArray(p.description)
+                    ? p.description[0]
+                    : p.description;
                 const tagsHtml = p.tags.map(t => `<span>${t}</span>`).join('');
 
                 return `
@@ -635,6 +649,7 @@
                             <h2 class="card-title"><a href="${p.link}">${p.title}</a></h2>
                             <div class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
                         </div>
+                        ${excerpt ? `<p class="card-excerpt">${excerpt}</p>` : ''}
                         <div class="card-tags">${tagsHtml}</div>
                     </div>
                     <div class="card-details">
