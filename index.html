@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,15 +9,35 @@
     <style>
         :root {
             --ink: #1a2a3a;
+            --text: #1a2a3a;
             --accent: #00e5ff;
             --accent-dim: #00b8d9;
             --bg: #f7f9fb;
             --card: #ffffff;
             --muted: #64748b;
             --border: #e2e8f0;
-            --radius: 14px;
+            --hover-bg: #f1f5f9;
             --shadow: 0 20px 40px -8px rgba(26, 42, 58, 0.10);
+            --svg-text: #1a2a3a;
+            --svg-ring-bg: #e2e8f0;
+            --radius: 14px;
             --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Light theme — softer contrast */
+        [data-theme="light"] {
+            --bg: #d3d3d2;
+            --card: #dcdcdc;
+            --text: #2c3540;
+            --ink: #2c3540;
+            --muted: #686e79;
+            --accent: #0f766e;
+            --accent-dim: #05504d;
+            --border: #bbbfc0;
+            --hover-bg: #d0d0d0;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --svg-text: #2c3540;
+            --svg-ring-bg: #bbbfc0;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,7 +46,7 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: var(--ink);
+            color: var(--text);
             background: var(--bg);
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
@@ -48,6 +68,36 @@
             background: rgba(247, 249, 251, 0.9);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .svg-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .svg-btn:hover {
+            background: var(--hover-bg);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+        .svg-btn svg {
+            width: 18px;
+            height: 18px;
+            display: block;
         }
 
         .brand {
@@ -428,7 +478,12 @@
                 <h1>Portfolio</h1>
             </div>
         </div>
-        <nav></nav>
+        <div class="nav-right">
+            <div class="nav-theme svg-btn" title="Toggle dark/light theme" id="nav-theme">
+                <svg class="svg-icon theme-moon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79" fill="#ffffff" stroke="none"/></svg>
+                <svg class="svg-icon theme-sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </div>
+        </div>
     </header>
 
     <main class="portfolio-grid" id="portfolio-grid">
@@ -748,6 +803,37 @@
         // Re-bind lightbox when images change (expand/collapse)
         const observer = new MutationObserver(() => bindLightbox());
         observer.observe(grid, { childList: true, subtree: true });
+
+        // ---- Theme toggle (dark/light) ----
+        (function() {
+            var themeEl = document.getElementById('nav-theme');
+            var root = document.documentElement;
+
+            function sunEl() { return themeEl.querySelector('.theme-sun'); }
+            function moonEl() { return themeEl.querySelector('.theme-moon'); }
+
+            function setTheme(theme) {
+                root.setAttribute('data-theme', theme);
+                localStorage.setItem('darrenl-theme', theme);
+                if (themeEl) {
+                    var isLight = theme === 'light';
+                    sunEl().style.display = isLight ? 'block' : 'none';
+                    moonEl().style.display = isLight ? 'none' : 'block';
+                }
+            }
+
+            function toggleTheme() {
+                var current = root.getAttribute('data-theme') || 'dark';
+                setTheme(current === 'dark' ? 'light' : 'dark');
+            }
+
+            if (themeEl) {
+                themeEl.addEventListener('click', toggleTheme);
+            }
+
+            var saved = localStorage.getItem('darrenl-theme');
+            setTheme(saved || 'dark');
+        })();
     </script>
 
 </body>
