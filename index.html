@@ -46,11 +46,24 @@
 
         .brand {
             display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .brand-text {
+            display: flex;
             flex-direction: column;
             gap: 4px;
         }
 
-        .brand span {
+        .brand-text span {
             color: var(--muted);
             font-size: 0.8rem;
             text-transform: uppercase;
@@ -58,10 +71,19 @@
             font-weight: 600;
         }
 
-        .brand h1 {
+        .brand-text h1 {
             font-size: 1.9rem;
             font-weight: 700;
             letter-spacing: -0.02em;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(247, 249, 251, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
         }
 
         nav {
@@ -400,8 +422,11 @@
 
     <header>
         <div class="brand">
-            <span>Darren Luckett</span>
-            <h1>Portfolio</h1>
+            <img src="media/logo.svg" alt="DL logo">
+            <div class="brand-text">
+                <span>Darren Luckett</span>
+                <h1>Portfolio</h1>
+            </div>
         </div>
         <nav></nav>
     </header>
@@ -655,7 +680,6 @@
                     <div class="card-details">
                         ${descList}
                         ${imagesHtml}
-                        <a href="${p.link}" class="view-project">View project <svg viewBox="0 0 24 24"><polyline points="5 9 12 16 19 9"/></svg></a>
                     </div>
                 </article>
                 `;
