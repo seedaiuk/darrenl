@@ -134,6 +134,10 @@
             border-color: var(--accent-dim);
         }
 
+        .card.no-expand {
+            cursor: default;
+        }
+
         .card.is-expanded {
             z-index: 10;
             transform: translateY(-6px);
@@ -661,9 +665,10 @@
                     ? p.description[0]
                     : p.description;
                 const tagsHtml = p.tags.map(t => `<span>${t}</span>`).join('');
+                const hasContent = Boolean(descList || imagesHtml);
 
                 return `
-                <article class="card" data-id="${p.id}">
+                <article class="card${hasContent ? '' : ' no-expand'}" data-id="${p.id}">
                     <div class="card-media">
                         <img src="${thumb}" alt="${p.mainImageAlt}" class="lightbox-trigger">
                         <span class="badge">${p.date}</span>
@@ -671,7 +676,7 @@
                     <div class="card-body">
                         <div class="card-meta">
                             <h2 class="card-title"><a href="${p.link}">${p.title}</a></h2>
-                            <div class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+                            ${hasContent ? `<div class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>` : ''}
                         </div>
                         ${excerpt ? `<p class="card-excerpt">${excerpt}</p>` : ''}
                         <div class="card-tags">${tagsHtml}</div>
@@ -692,8 +697,11 @@
             const card = e.target.closest('.card');
             if (!card) return;
 
-            // If clicking the title link or "View project" link, navigate normally
+            // If clicking the title link, navigate normally
             if (e.target.closest('a')) return;
+
+            // Cards without expandable content do nothing on click
+            if (card.classList.contains('no-expand')) return;
 
             const expanded = card.classList.toggle('is-expanded');
 
