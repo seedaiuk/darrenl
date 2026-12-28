@@ -1,0 +1,28 @@
+{
+  "name": "Darren Luckett: Portfolio",
+  "short_name": "Darren Luckett",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f9fb",
+  "theme_color": "#00e5ff",
+  "description": "Portfolio of Darren Luckett — designer, developer, and founder of Seed AI UK.",
+  "icons": [
+    {
+      "src": "media/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "media/seedaiwww.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["portfolio", "design", "web"],
+  "lang": "en",
+  "dir": "ltr"
+}
