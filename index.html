@@ -218,6 +218,15 @@
             filter: brightness(1.08) saturate(1.12);
         }
 
+        /* ai.productions — show banner at original size on a white background */
+        article[data-id="ai-productions"] .card-media {
+            background: #ffffff;
+        }
+        article[data-id="ai-productions"] .card-media img {
+            object-fit: contain;
+            background: #ffffff;
+        }
+
         .card-media .badge {
             position: absolute;
             top: 12px;
